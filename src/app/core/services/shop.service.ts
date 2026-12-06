@@ -17,7 +17,7 @@ export class ShopService {
     searchQuery: string | null = null,
   ): Observable<any> {
     if (searchQuery && searchQuery.trim()) {
-      return this.httpClient.get(environment.baseUrlV1 + `search?q=${searchQuery.trim()}`);
+      return this.httpClient.get(environment.baseUrlV1 + `products?search?q=${searchQuery.trim()}`);
     }
 
     let url = environment.baseUrlV1 + `products?page=${pageNumber}&limit=${limit}`;
