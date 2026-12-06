@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../../cart/pages/cart/services/cart.service';
 import { WishlistService } from '../../../wishlist/services/wishlist.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
@@ -17,6 +18,7 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly cartService = inject(CartService);
   private readonly WishlistService = inject(WishlistService);
+  private readonly toastrService = inject(ToastrService);
 
   msgText = signal('');
 
@@ -62,6 +64,7 @@ export class LoginComponent {
             this.getCartCount();
             this.getWishListCount();
             this.verifyToken();
+            this.toastrService.success('Logged Successfully.');
           }
         },
       });

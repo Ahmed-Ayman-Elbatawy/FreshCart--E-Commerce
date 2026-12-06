@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
@@ -13,6 +14,7 @@ export class RegisterComponent {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly toastrService = inject(ToastrService);
 
   msgText = signal('');
 
@@ -50,6 +52,8 @@ export class RegisterComponent {
         next: (res) => {
           console.log(res);
           if (res.message === 'success') {
+            this.toastrService.success('Registered Successfully');
+
             this.router.navigate(['/login']);
           }
         },
