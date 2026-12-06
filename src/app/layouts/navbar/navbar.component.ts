@@ -42,9 +42,9 @@ export class NavbarComponent {
 
     if (typeof localStorage !== 'undefined') {
       if (localStorage.getItem('EC-token')) {
-        this.getCartCount();
         this.getWishListCount();
       }
+      this.getCartCount();
     }
   }
 
@@ -69,12 +69,18 @@ export class NavbarComponent {
   }
 
   getCartCount(): void {
-    this.cartService.getLoggedUserCart().subscribe({
-      next: (res) => {
-        console.log(res);
-        this.cartService.cartCount.set(res.numOfCartItems);
-      },
-    });
+    if (localStorage.getItem('EC-token')) {
+      this.cartService.getLoggedUserCart().subscribe({
+        next: (res) => {
+          console.log(res);
+          this.cartService.cartCount.set(res.numOfCartItems);
+        },
+      });
+    } else {
+      const saved = localStorage.getItem('cart');
+      const list = saved ? JSON.parse(saved) : [];
+      this.cartService.cartCount.set(list.length);
+    }
   }
 
   getWishListCount(): void {

@@ -67,7 +67,6 @@ export const routes: Routes = [
   {
     path: 'cart',
     title: 'FreshCart | Shopping Cart',
-    canActivate: [loggedGuard],
     loadComponent: () =>
       import('./features/cart/pages/cart/cart.component').then((m) => m.CartComponent),
   },

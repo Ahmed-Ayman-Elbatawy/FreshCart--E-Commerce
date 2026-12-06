@@ -15,6 +15,7 @@ import { WishlistService } from '../../../features/wishlist/services/wishlist.se
 export class CardComponent {
   wishlistIds = input.required<string[]>();
   product = input.required<Product>();
+  productList: Product[] = [];
   wishlistChanged = output<void>();
 
   isInWishlist(productId: string): boolean {
@@ -41,6 +42,12 @@ export class CardComponent {
         },
       });
     } else {
+      const saved = localStorage.getItem('cart');
+      const list = saved ? JSON.parse(saved) : [];
+
+      list.push(this.product());
+      localStorage.setItem('cart', JSON.stringify(list));
+      this.cartService.cartCount.set(list.length);
     }
   }
 

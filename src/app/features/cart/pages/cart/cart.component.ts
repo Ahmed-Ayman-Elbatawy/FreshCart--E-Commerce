@@ -30,14 +30,38 @@ export class CartComponent implements OnInit {
   }
 
   getCartData(): void {
-    this.cartService.getLoggedUserCart().subscribe({
-      next: (res) => {
-        console.log(res.data);
-        if (res.data.products.length > 0) {
-          this.cartDetails.set(res.data);
-        }
-      },
-    });
+    if (localStorage.getItem('EC-token')) {
+      this.cartService.getLoggedUserCart().subscribe({
+        next: (res) => {
+          console.log(res.data);
+          if (res.data.products.length > 0) {
+            this.cartDetails.set(res.data);
+          }
+        },
+      });
+    } else {
+      const saved = localStorage.getItem('cart');
+      if (saved) {
+        const list: any[] = JSON.parse(saved);
+
+        this.cartDetails.set({
+          _id: 'guest',
+          cartOwner: '',
+          createdAt: '',
+          updatedAt: '',
+          __v: 0,
+          products: list.map((p) => ({
+            _id: p._id ?? p.id,
+            count: p.count ?? 1,
+            price: p.price,
+            product: p,
+          })),
+          totalCartPrice: list.reduce((sum, p) => sum + p.price * (p.count ?? 1), 0),
+        });
+
+        this.cartService.cartCount.set(this.cartDetails()!.products.length);
+      }
+    }
   }
 
   verifyToken(): void {
@@ -51,12 +75,33 @@ export class CartComponent implements OnInit {
   }
 
   deleteItem(id: string): void {
-    this.cartService.removeSpecificCartItem(id).subscribe({
-      next: (res) => {
-        console.log(res);
-        this.cartDetails.set(res.data);
-      },
-    });
+    if (localStorage.getItem('EC-token')) {
+      this.cartService.removeSpecificCartItem(id).subscribe({
+        next: (res) => {
+          console.log(res);
+          this.cartDetails.set(res.data);
+        },
+      });
+    } else {
+      const saved = localStorage.getItem('cart');
+      if (!saved) return;
+
+      const list: any[] = JSON.parse(saved);
+      const updated = list.filter((p) => (p._id ?? p.id) !== id);
+
+      localStorage.setItem('cart', JSON.stringify(updated));
+
+      this.cartDetails.update((cart) => {
+        if (!cart) return cart;
+        const products = cart.products.filter((p) => p.product._id !== id);
+        return {
+          ...cart,
+          products,
+          totalCartPrice: products.reduce((sum, p) => sum + p.price * p.count, 0),
+        };
+      });
+      this.cartService.cartCount.set(this.cartDetails()!.products.length);
+    }
   }
 
   updateItem(id: string, count: number): void {

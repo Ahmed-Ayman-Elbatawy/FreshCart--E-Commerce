@@ -5,6 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../../cart/pages/cart/services/cart.service';
 import { WishlistService } from '../../../wishlist/services/wishlist.service';
 import { ToastrService } from 'ngx-toastr';
+import { catchError, forkJoin, of } from 'rxjs';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
@@ -50,27 +51,57 @@ export class LoginComponent {
     });
   }
 
+  private mergeGuestCart() {
+    const saved = localStorage.getItem('cart');
+    const list: any[] = saved ? JSON.parse(saved) : [];
+
+    if (list.length === 0) return of([]);
+
+    const requests = list.map((item) =>
+      this.cartService.addProductToCart(item._id ?? item.id).pipe(catchError(() => of(null))),
+    );
+
+    return forkJoin(requests);
+  }
+
   submitForm(): void {
-    if (this.loginForm.valid) {
-      this.authService.signIn(this.loginForm.value).subscribe({
-        next: (res) => {
-          console.log(res);
-          if (res.message === 'success') {
-            localStorage.setItem('EC-token', res.token);
-            localStorage.setItem('EC-User', JSON.stringify(res.user));
-            this.authService.user.set(res.user);
-            this.router.navigate(['/home']);
-            this.authService.isLogged.set(true);
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    this.authService.signIn(this.loginForm.value).subscribe({
+      next: (res) => {
+        if (res.message !== 'success') return;
+
+        localStorage.setItem('EC-token', res.token);
+        localStorage.setItem('EC-User', JSON.stringify(res.user));
+        this.authService.user.set(res.user);
+        this.authService.isLogged.set(true);
+        this.verifyToken();
+        this.toastrService.success('Logged Successfully.');
+
+        this.mergeGuestCart().subscribe({
+          next: (results) => {
+            const hadGuestItems = results.length > 0;
+            if (hadGuestItems) {
+              localStorage.removeItem('cart');
+              this.toastrService.success(
+                'Your cart items have been moved to your account',
+                'FreshCart',
+                {
+                  closeButton: true,
+                  progressBar: true,
+                },
+              );
+            }
             this.getCartCount();
             this.getWishListCount();
-            this.verifyToken();
-            this.toastrService.success('Logged Successfully.');
-          }
-        },
-      });
-    } else {
-      this.loginForm.markAllAsTouched();
-    }
+            this.router.navigate(['/home']);
+          },
+        });
+      },
+    });
   }
 
   verifyToken(): void {
