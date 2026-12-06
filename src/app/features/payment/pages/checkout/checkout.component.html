@@ -1,0 +1,434 @@
+<main class="container px-4 py-6 sm:py-10">
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb" class="text-sm text-gray-500 dark:text-gray-400">
+    <ol class="flex flex-wrap items-center gap-2">
+      <li><a routerLink="/home" class="hover:text-primary">Home</a></li>
+      <li aria-hidden="true">
+        <i class="fa-solid fa-chevron-right text-[10px] rtl:rotate-180"></i>
+      </li>
+      <li><a routerLink="/cart" class="hover:text-primary">Cart</a></li>
+      <li aria-hidden="true">
+        <i class="fa-solid fa-chevron-right text-[10px] rtl:rotate-180"></i>
+      </li>
+      <li aria-current="page" class="font-semibold text-primary">Checkout</li>
+    </ol>
+  </nav>
+
+  <!-- Page header -->
+  <header class="mt-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <span
+        class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-green-400 to-primary-dark text-xl text-white shadow-md shadow-green-900/20 sm:size-14"
+      >
+        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+      </span>
+      <div>
+        <h1
+          class="text-2xl font-extrabold tracking-tight text-secondary sm:text-3xl dark:text-white"
+        >
+          Complete <span class="text-primary">Your Order</span>
+        </h1>
+        <p class="mt-0.5 text-sm text-gray-500 sm:text-base dark:text-gray-400">
+          Review your items and complete your purchase
+        </p>
+      </div>
+    </div>
+
+    <a
+      routerLink="/cart"
+      class="inline-flex items-center gap-2 rounded-xl border border-primary/30 px-4 py-2.5 font-semibold text-primary hover:bg-green-50 dark:hover:bg-green-500/10"
+    >
+      <i class="fa-solid fa-arrow-left rtl:rotate-180" aria-hidden="true"></i>
+      Back to Cart
+    </a>
+  </header>
+
+  <form
+    [formGroup]="checkoutForm"
+    class="group/form mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_25rem]"
+    (ngSubmit)="submitOrder()"
+  >
+    @let cityCtrl = checkoutForm.get('shippingAddress.city');
+    @let detailsCtrl = checkoutForm.get('shippingAddress.details');
+    @let phoneCtrl = checkoutForm.get('shippingAddress.phone');
+    @let showCityError = cityCtrl?.invalid && (cityCtrl?.touched || cityCtrl?.dirty);
+    @let showDetailsError = detailsCtrl?.invalid && (detailsCtrl?.touched || detailsCtrl?.dirty);
+    @let showPhoneError = phoneCtrl?.invalid && (phoneCtrl?.touched || phoneCtrl?.dirty);
+
+    <!-- Left column -->
+    <div formGroupName="shippingAddress" class="space-y-6">
+      <!-- Shipping address -->
+      <section
+        aria-labelledby="shipping-title"
+        class="overflow-hidden rounded-2xl border border-primary/20 bg-white shadow-lg shadow-green-900/5 dark:border-green-500/20 dark:bg-gray-900 dark:shadow-none"
+      >
+        <div
+          class="flex items-center gap-4 bg-linear-to-r from-primary-dark to-primary px-5 py-4 text-white sm:px-6"
+        >
+          <span
+            class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-lg ring-1 ring-white/25"
+          >
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 id="shipping-title" class="text-lg font-bold sm:text-xl">Shipping Address</h2>
+            <p class="text-sm text-green-100">Where should we deliver your order?</p>
+          </div>
+        </div>
+
+        <div class="space-y-5 p-5 sm:p-6">
+          <!-- Info banner -->
+          <div
+            class="flex items-start gap-3 rounded-xl bg-sky-50 p-4 text-sky-900 dark:bg-sky-500/10 dark:text-sky-200"
+          >
+            <i class="fa-solid fa-circle-info mt-0.5 text-sky-500" aria-hidden="true"></i>
+            <div class="text-sm leading-snug">
+              <p class="font-semibold">Delivery Information</p>
+              <p class="text-sky-800/80 dark:text-sky-200/70">
+                Please make sure your address is accurate for smooth delivery.
+              </p>
+            </div>
+          </div>
+
+          <!-- City -->
+          <div>
+            <label
+              for="city"
+              class="mb-2 block text-sm font-semibold text-secondary dark:text-gray-200"
+            >
+              City <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <div class="relative">
+              <i
+                class="fa-solid fa-city pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
+                aria-hidden="true"
+              ></i>
+              <input
+                formControlName="city"
+                [attr.aria-invalid]="showCityError"
+                aria-describedby="city-error"
+                id="city"
+                name="city"
+                type="text"
+                required
+                autocomplete="address-level2"
+                placeholder="e.g. Cairo, Alexandria, Giza"
+                class="block w-full rounded-xl border border-gray-200 bg-gray-50 py-3 ps-11 pe-4 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:bg-gray-800 aria-invalid:border-red-500 aria-invalid:bg-red-50/60 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-500 dark:aria-invalid:bg-red-500/5"
+              />
+            </div>
+            @if (showCityError) {
+              <p
+                id="city-error"
+                role="alert"
+                class="mt-1.5 flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400"
+              >
+                <span class="size-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true"></span>
+                City name must be at least 2 characters
+              </p>
+            }
+          </div>
+
+          <!-- Street address -->
+          <div>
+            <label
+              for="street"
+              class="mb-2 block text-sm font-semibold text-secondary dark:text-gray-200"
+            >
+              Street Address <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <div class="relative">
+              <i
+                class="fa-solid fa-location-dot pointer-events-none absolute start-4 top-4 text-gray-400"
+                aria-hidden="true"
+              ></i>
+              <textarea
+                formControlName="details"
+                [attr.aria-invalid]="showDetailsError"
+                aria-describedby="street-error"
+                id="street"
+                name="street"
+                rows="3"
+                required
+                autocomplete="street-address"
+                placeholder="Street name, building number, floor, apartment..."
+                class="block w-full resize-none rounded-xl border border-gray-200 bg-gray-50 py-3 ps-11 pe-4 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:bg-gray-800 aria-invalid:border-red-500 aria-invalid:bg-red-50/60 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-500 dark:aria-invalid:bg-red-500/5"
+              ></textarea>
+            </div>
+            @if (showDetailsError) {
+              <p
+                id="street-error"
+                role="alert"
+                class="mt-1.5 flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400"
+              >
+                <span class="size-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true"></span>
+                Address details must be at least 10 characters
+              </p>
+            }
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label
+              for="phone"
+              class="mb-2 block text-sm font-semibold text-secondary dark:text-gray-200"
+            >
+              Phone Number <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <div class="relative">
+              <i
+                class="fa-solid fa-phone pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
+                aria-hidden="true"
+              ></i>
+              <input
+                formControlName="phone"
+                [attr.aria-invalid]="showPhoneError"
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                dir="ltr"
+                required
+                autocomplete="tel"
+                aria-describedby="phone-hint phone-error"
+                placeholder="01xxxxxxxxx"
+                class="block w-full rounded-xl border border-gray-200 bg-gray-50 py-3 ps-11 pe-4 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:bg-gray-800 aria-invalid:border-red-500 aria-invalid:bg-red-50/60 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-500 dark:aria-invalid:bg-red-500/5"
+              />
+            </div>
+            <p id="phone-hint" class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+              Egyptian numbers only
+            </p>
+            @if (showPhoneError) {
+              <p
+                id="phone-error"
+                role="alert"
+                class="mt-1.5 flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400"
+              >
+                <span class="size-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true"></span>
+                Please enter a valid Egyptian phone number
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment method -->
+      <section
+        aria-labelledby="payment-title"
+        class="overflow-hidden rounded-2xl border border-primary/20 bg-white shadow-lg shadow-green-900/5 dark:border-green-500/20 dark:bg-gray-900 dark:shadow-none"
+      >
+        <div
+          class="flex items-center gap-4 bg-linear-to-r from-primary-dark to-primary px-5 py-4 text-white sm:px-6"
+        >
+          <span
+            class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-lg ring-1 ring-white/25"
+          >
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 id="payment-title" class="text-lg font-bold sm:text-xl">Payment Method</h2>
+            <p class="text-sm text-green-100">Choose how you'd like to pay</p>
+          </div>
+        </div>
+
+        <fieldset class="space-y-3 p-5 sm:p-6">
+          <legend class="sr-only">Payment method</legend>
+
+          <!-- Cash on delivery -->
+          <label
+            class="group flex cursor-pointer items-center gap-4 rounded-xl border-2 border-gray-200 p-4 transition-colors hover:border-green-300 has-checked:border-primary has-checked:bg-green-50 has-focus-visible:ring-4 has-focus-visible:ring-green-300 dark:border-gray-700 dark:hover:border-green-700 dark:has-checked:border-primary dark:has-checked:bg-green-500/10 dark:has-focus-visible:ring-green-800"
+          >
+            <input
+              (change)="flag.set('cash')"
+              type="radio"
+              name="payment"
+              value="cash"
+              checked
+              class="sr-only"
+            />
+            <span
+              class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-xl text-gray-500 group-has-checked:bg-primary group-has-checked:text-white dark:bg-gray-800"
+            >
+              <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold text-secondary dark:text-white"
+                >Cash on Delivery</span
+              >
+              <span class="block text-sm text-gray-500 dark:text-gray-400">
+                Pay when your order arrives at your doorstep
+              </span>
+            </span>
+            <span
+              class="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-gray-300 text-xs text-transparent group-has-checked:border-primary group-has-checked:bg-primary group-has-checked:text-white dark:border-gray-600"
+            >
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </span>
+          </label>
+
+          <!-- Pay online -->
+          <label
+            class="group flex cursor-pointer items-center gap-4 rounded-xl border-2 border-gray-200 p-4 transition-colors hover:border-green-300 has-checked:border-primary has-checked:bg-green-50 has-focus-visible:ring-4 has-focus-visible:ring-green-300 dark:border-gray-700 dark:hover:border-green-700 dark:has-checked:border-primary dark:has-checked:bg-green-500/10 dark:has-focus-visible:ring-green-800"
+          >
+            <input
+              (change)="flag.set('card')"
+              id="pay-card"
+              type="radio"
+              name="payment"
+              value="card"
+              class="sr-only"
+            />
+            <span
+              class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-xl text-gray-500 group-has-checked:bg-primary group-has-checked:text-white dark:bg-gray-800"
+            >
+              <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold text-secondary dark:text-white">Pay Online</span>
+              <span class="block text-sm text-gray-500 dark:text-gray-400">
+                Secure payment with Credit/Debit Card via Stripe
+              </span>
+              <span
+                class="mt-1.5 flex items-center gap-2 text-2xl text-gray-400"
+                aria-hidden="true"
+              >
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+              </span>
+            </span>
+            <span
+              class="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-gray-300 text-xs text-transparent group-has-checked:border-primary group-has-checked:bg-primary group-has-checked:text-white dark:border-gray-600"
+            >
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </span>
+          </label>
+
+          <!-- Secure note -->
+          <div
+            class="flex items-start gap-3 rounded-xl bg-green-50 p-4 text-green-900 dark:bg-green-500/10 dark:text-green-200"
+          >
+            <i class="fa-solid fa-shield-halved mt-0.5 text-primary" aria-hidden="true"></i>
+            <div class="text-sm leading-snug">
+              <p class="font-semibold">Secure &amp; Encrypted</p>
+              <p class="text-green-800/80 dark:text-green-200/70">
+                Your payment info is protected with 256-bit SSL encryption.
+              </p>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+
+    <!-- Right column: order summary (sticky on large screens) -->
+    <aside
+      aria-labelledby="summary-title"
+      class="overflow-hidden rounded-2xl border-2 border-primary/40 bg-white shadow-xl shadow-green-900/10 lg:sticky lg:top-28 dark:border-green-500/40 dark:bg-gray-900 dark:shadow-none"
+    >
+      <div
+        class="flex items-center gap-4 bg-linear-to-r from-primary-dark to-primary px-5 py-4 text-white"
+      >
+        <span
+          class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-lg ring-1 ring-white/25"
+        >
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h2 id="summary-title" class="text-lg font-bold sm:text-xl">Order Summary</h2>
+          <p class="text-sm text-green-100">{{ cartDetails()?.products.length || 0 }} item</p>
+        </div>
+      </div>
+
+      <div class="space-y-5 p-5">
+        <!-- Items -->
+        <ul class="space-y-3">
+          @for (item of cartDetails()?.products; track item.product.id) {
+            <li
+              class="flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-800/60"
+            >
+              <img
+                [src]="item.product.imageCover"
+                [alt]="item.product.title"
+                class="size-16 shrink-0 rounded-lg bg-white object-cover"
+              />
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold text-secondary dark:text-white">
+                  {{ item.product.title }}
+                </p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                  {{ item.count }} × {{ item.price }} EGP
+                </p>
+              </div>
+              <p class="shrink-0 font-bold text-primary">{{ item.count * item.price }} EGP</p>
+            </li>
+          }
+        </ul>
+
+        <!-- Totals -->
+        <dl class="space-y-3 border-t border-gray-100 pt-5 dark:border-gray-800">
+          <div class="flex items-center justify-between text-gray-600 dark:text-gray-300">
+            <dt>Subtotal</dt>
+            <dd class="font-medium text-secondary dark:text-white">
+              {{ cartDetails()?.totalCartPrice || 0 }} EGP
+            </dd>
+          </div>
+          <div class="flex items-center justify-between text-gray-600 dark:text-gray-300">
+            <dt class="flex items-center gap-2">
+              <i class="fa-solid fa-truck text-gray-400" aria-hidden="true"></i>
+              Shipping
+            </dt>
+            <dd class="font-medium text-primary dark:text-white">
+              {{ cartDetails()?.totalCartPrice! >= 500 ? 'Free' : '50 EGP' }}
+            </dd>
+          </div>
+          <div
+            class="flex items-center justify-between rounded-xl bg-green-50 px-4 py-3 dark:bg-green-500/10"
+          >
+            <dt class="text-lg font-bold text-secondary dark:text-white">Total</dt>
+            <dd class="text-2xl font-extrabold text-primary">
+              {{
+                cartDetails()?.totalCartPrice! >= 500
+                  ? cartDetails()?.totalCartPrice
+                  : cartDetails()?.totalCartPrice! + 50
+              }}
+              <span class="text-sm font-medium text-gray-500 dark:text-gray-400">EGP</span>
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Place order -->
+        <button
+          type="submit"
+          class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-lg font-semibold text-white shadow-md shadow-green-900/20 hover:bg-primary-dark focus:ring-4 focus:ring-green-300 focus:outline-none dark:focus:ring-green-800"
+        >
+          <!-- Cash on Delivery (الافتراضي) -->
+          <span class="flex items-center gap-2 group-has-[#pay-card:checked]/form:hidden">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            Place Order
+          </span>
+          <!-- Pay Online -->
+          <span class="hidden items-center gap-2 group-has-[#pay-card:checked]/form:flex">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Proceed to Payment
+          </span>
+        </button>
+
+        <!-- Trust badges -->
+        <ul
+          class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400"
+        >
+          <li class="flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-primary" aria-hidden="true"></i>
+            Secure
+          </li>
+          <li class="flex items-center gap-1.5">
+            <i class="fa-solid fa-truck-fast text-primary" aria-hidden="true"></i>
+            Fast Delivery
+          </li>
+          <li class="flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left text-primary" aria-hidden="true"></i>
+            Easy Returns
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </form>
+</main>

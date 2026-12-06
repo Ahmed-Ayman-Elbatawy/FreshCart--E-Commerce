@@ -1,3 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import 'flowbite/src/themes/default';
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import './styles/applyfonts.css';
+@import 'ngx-toastr/toastr';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@utility container {
+  margin-inline: auto;
+}
+
+@theme {
+  --color-primary: #16a34a;
+  --color-primary-dark: #15803d;
+  --color-secondary: #101828;
+  --color-danger: #fb2c36;
+  --color-accent: #f59e0b;
+}
+
+body {
+  font-family: 'exo';
+  font-weight: 300;
+}
+
+body {
+  @apply bg-gray-50 text-secondary dark:bg-gray-950 dark:text-gray-100;
+}

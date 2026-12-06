@@ -1,0 +1,231 @@
+<section class="min-h-screen bg-gray-50 font-sans transition-colors duration-300 dark:bg-gray-950">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-8 lg:py-16"
+  >
+    <!-- Left Side -->
+    <div class="flex w-full flex-col items-center space-y-7 text-center lg:w-1/2">
+      <img
+        src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800"
+        alt="Fresh Groceries in a Cart"
+        loading="lazy"
+        decoding="async"
+        class="aspect-4/3 w-full max-w-md rounded-2xl border border-gray-200/80 object-cover shadow-sm dark:border-gray-800"
+      />
+
+      <div class="space-y-3">
+        <h1
+          class="text-2xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
+        >
+          FreshCart - Your One-Stop Shop for Fresh Products
+        </h1>
+        <p
+          class="mx-auto max-w-md text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400"
+        >
+          Join thousands of happy customers who trust FreshCart for their daily grocery needs
+        </p>
+      </div>
+
+      <ul
+        class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+      >
+        <li class="flex items-center gap-2">
+          <i class="fa-solid fa-truck text-[#16a34a] dark:text-emerald-400" aria-hidden="true"></i>
+          <span>Free Delivery</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <i
+            class="fa-solid fa-shield-halved text-[#16a34a] dark:text-emerald-400"
+            aria-hidden="true"
+          ></i>
+          <span>Secure Payment</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <i class="fa-solid fa-clock text-[#16a34a] dark:text-emerald-400" aria-hidden="true"></i>
+          <span>24/7 Support</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Side -->
+    <div
+      class="mx-auto w-full max-w-lg rounded-3xl border border-gray-200/90 bg-white p-6 shadow-xl shadow-black/5 sm:p-8 lg:mx-0 lg:w-1/2 lg:p-10 dark:border-gray-800 dark:bg-gray-900 dark:shadow-none"
+    >
+      <div class="mb-7 text-center">
+        <h2
+          class="mb-2 text-2xl font-extrabold tracking-tight text-[#16a34a] dark:text-emerald-400"
+        >
+          Fresh<span class="text-slate-900 dark:text-white">Cart</span>
+        </h2>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Welcome Back!</h3>
+        <p class="mt-1.5 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
+          Sign in to continue your fresh shopping experience
+        </p>
+      </div>
+
+      <form (submit)="submitForm()" [formGroup]="loginForm" novalidate class="space-y-5">
+        <!-- Email -->
+        @let emailCtrl = loginForm.controls.email;
+        <div>
+          <label
+            for="email"
+            class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+          >
+            Email Address
+          </label>
+          <div class="relative">
+            <i
+              class="fa-regular fa-envelope pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+              aria-hidden="true"
+            ></i>
+            <input
+              formControlName="email"
+              id="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Enter your email"
+              class="h-11 w-full rounded-xl border bg-white pr-4 pl-11 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+              [class]="
+                emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)
+                  ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                  : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+              "
+            />
+          </div>
+          @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (emailCtrl.hasError('required')) {
+                  <li>Email is required.</li>
+                }
+                @if (emailCtrl.hasError('pattern')) {
+                  <li>Please enter a valid email address.</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Password -->
+        @let passwordCtrl = loginForm.controls.password;
+        <div>
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <label
+              for="password"
+              class="block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+            >
+              Password
+            </label>
+            <a
+              routerLink="/forget-password"
+              class="text-xs font-semibold text-[#16a34a] hover:underline sm:text-sm dark:text-emerald-400"
+            >
+              Forgot Password?
+            </a>
+          </div>
+          <div class="relative">
+            <i
+              class="fa-solid fa-lock pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+              aria-hidden="true"
+            ></i>
+            <input
+              formControlName="password"
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              class="h-11 w-full rounded-xl border bg-white pr-4 pl-11 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+              [class]="
+                passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)
+                  ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                  : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+              "
+            />
+          </div>
+          @if (passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (passwordCtrl.hasError('required')) {
+                  <li>Password is required.</li>
+                }
+                @if (passwordCtrl.hasError('pattern')) {
+                  <li>
+                    Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1
+                    special.
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[#16a34a] px-5 text-sm font-semibold text-white shadow-xs transition duration-200 hover:bg-[#15803d] focus-visible:ring-4 focus-visible:ring-emerald-300 focus-visible:outline-none dark:focus-visible:ring-emerald-800"
+          >
+            Sign In
+          </button>
+        </div>
+      </form>
+
+      @if (msgText()) {
+        <div
+          class="mt-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+          role="alert"
+        >
+          <i
+            class="fa-solid fa-triangle-exclamation shrink-0 text-base text-red-500 dark:text-red-400"
+            aria-hidden="true"
+          ></i>
+          <p class="flex-1" id="errorMessage">
+            {{ msgText() }}
+          </p>
+        </div>
+      }
+
+      <div class="mt-8 space-y-6 text-center">
+        <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-400">
+          New to FreshCart?
+          <a
+            routerLink="/register"
+            class="font-semibold text-[#16a34a] hover:underline dark:text-emerald-400"
+          >
+            Create an account
+          </a>
+        </p>
+
+        <div
+          class="flex flex-wrap items-center justify-center gap-5 border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400"
+        >
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-gray-400 dark:text-gray-500" aria-hidden="true"></i>
+            <span>SSL Secured</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-users text-gray-400 dark:text-gray-500" aria-hidden="true"></i>
+            <span>50K+ Users</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-star text-gray-400 dark:text-gray-500" aria-hidden="true"></i>
+            <span>4.9 Rating</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

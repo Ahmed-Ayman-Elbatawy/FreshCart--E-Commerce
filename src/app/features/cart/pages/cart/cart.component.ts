@@ -1,0 +1,138 @@
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Cart } from '../../models/cart.interface';
+import { CartService } from './services/cart.service';
+import { Component, ElementRef, inject, OnInit, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../auth/services/auth.service';
+
+@Component({
+  imports: [RouterLink, ReactiveFormsModule],
+  selector: 'app-cart',
+  styleUrl: './cart.component.css',
+  templateUrl: './cart.component.html',
+})
+export class CartComponent implements OnInit {
+  private readonly cartService = inject(CartService);
+  private readonly authService = inject(AuthService);
+  cartDetails = signal<Cart | null>(null);
+
+  protected readonly promoControl = new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.required],
+  });
+
+  protected readonly promoStatus = signal<'idle' | 'loading' | 'success' | 'error'>('idle');
+  protected readonly promoMessage = signal('');
+
+  ngOnInit(): void {
+    this.getCartData();
+    this.verifyToken();
+  }
+
+  getCartData(): void {
+    this.cartService.getLoggedUserCart().subscribe({
+      next: (res) => {
+        console.log(res.data);
+        if (res.data.products.length > 0) {
+          this.cartDetails.set(res.data);
+        }
+      },
+    });
+  }
+
+  verifyToken(): void {
+    this.authService.verifyToken().subscribe({
+      next: (res) => {
+        if (res.message === 'verified') {
+          localStorage.setItem('EC-UserId', res.decoded.id);
+        }
+      },
+    });
+  }
+
+  deleteItem(id: string): void {
+    this.cartService.removeSpecificCartItem(id).subscribe({
+      next: (res) => {
+        console.log(res);
+        this.cartDetails.set(res.data);
+      },
+    });
+  }
+
+  updateItem(id: string, count: number): void {
+    this.cartService.updateCartProduct(id, count).subscribe({
+      next: (res) => {
+        console.log(res);
+        this.cartDetails.set(res.data);
+      },
+    });
+  }
+
+  applyPromoCode(e: Event): void {
+    e.preventDefault();
+
+    const code = this.promoControl.value.trim().toUpperCase();
+
+    if (!code) {
+      this.promoControl.markAsTouched();
+      return;
+    }
+
+    this.promoStatus.set('loading');
+    console.log(code);
+
+    this.cartService.applyCouponToCart(code).subscribe({
+      next: (res) => {
+        this.promoStatus.set('success');
+        this.promoMessage.set('Code applied!');
+        console.log(res);
+        this.cartDetails.set(res.data);
+      },
+    });
+  }
+
+  clearCart(): void {
+    this.cartService.clearUserCart().subscribe({
+      next: (res) => {
+        this.cartDetails.set(null);
+      },
+    });
+  }
+
+  protected readonly confirmState = signal<{
+    kind: 'item' | 'clear';
+    id: string;
+    title: string;
+  } | null>(null);
+
+  private readonly confirmDialog =
+    viewChild.required<ElementRef<HTMLDialogElement>>('confirmDialog');
+
+  askDeleteItem(id: string, title: string): void {
+    this.confirmState.set({ kind: 'item', id, title });
+    this.confirmDialog().nativeElement.showModal();
+  }
+
+  askClearCart(): void {
+    this.confirmState.set({ kind: 'clear', id: '', title: '' });
+    this.confirmDialog().nativeElement.showModal();
+  }
+
+  cancelConfirm(): void {
+    this.confirmDialog().nativeElement.close();
+  }
+
+  confirmAction(): void {
+    const state = this.confirmState();
+    if (state?.kind === 'item') {
+      this.deleteItem(state.id);
+    } else if (state?.kind === 'clear') {
+      this.clearCart();
+    }
+    this.confirmDialog().nativeElement.close();
+  }
+
+  onDialogClosed(): void {
+    this.confirmState.set(null);
+  }
+}

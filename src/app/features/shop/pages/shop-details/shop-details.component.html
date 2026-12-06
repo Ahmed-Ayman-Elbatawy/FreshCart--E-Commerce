@@ -1,0 +1,739 @@
+<section>
+  @let onSale = product().priceAfterDiscount > 0 && product().priceAfterDiscount < product().price;
+  @let unitPrice = onSale ? product().priceAfterDiscount : product().price;
+
+  <div class="container px-4 py-6 sm:py-10">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 dark:text-gray-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a routerLink="/home" class="hover:text-primary">Home</a></li>
+        <li aria-hidden="true">
+          <i class="fa-solid fa-chevron-right text-[10px] rtl:rotate-180"></i>
+        </li>
+        <li>
+          <a routerLink="/shop" class="hover:text-primary">{{ product()?.category.name }}</a>
+        </li>
+        @if (product().subcategory.length > 0) {
+          <li aria-hidden="true">
+            <i class="fa-solid fa-chevron-right text-[10px] rtl:rotate-180"></i>
+          </li>
+          <li>{{ product().subcategory[0].name }}</li>
+        }
+        <li aria-hidden="true">
+          <i class="fa-solid fa-chevron-right text-[10px] rtl:rotate-180"></i>
+        </li>
+        <li aria-current="page" class="max-w-[14rem] truncate font-semibold text-primary">
+          {{ product().title }}
+        </li>
+      </ol>
+    </nav>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <div class="grid grid-cols-4 gap-3">
+          <!-- Cover -->
+          <div class="contents">
+            <input
+              id="gal-cover"
+              type="radio"
+              name="gallery"
+              checked
+              class="peer sr-only"
+              aria-label="Show main image"
+            />
+            <img
+              [src]="product().imageCover"
+              [alt]="product().title"
+              class="order-1 col-span-full hidden aspect-square w-full rounded-2xl border border-gray-200 bg-white object-contain p-4 shadow-sm peer-checked:block dark:border-gray-800"
+            />
+            <label
+              for="gal-cover"
+              class="order-2 aspect-square cursor-pointer overflow-hidden rounded-xl border-2 border-transparent bg-white ring-1 ring-gray-200 transition peer-checked:border-primary peer-focus-visible:ring-4 peer-focus-visible:ring-green-300 hover:ring-primary dark:ring-gray-700 dark:peer-focus-visible:ring-green-800"
+            >
+              <img [src]="product().imageCover" alt="" class="size-full object-contain p-1" />
+            </label>
+          </div>
+
+          @for (image of product().images; track $index) {
+            <div class="contents">
+              <input
+                [id]="'gal-' + $index"
+                type="radio"
+                name="gallery"
+                class="peer sr-only"
+                [attr.aria-label]="'Show image ' + ($index + 1)"
+              />
+              <img
+                [src]="image"
+                [alt]="product().title + ' - image ' + ($index + 1)"
+                loading="lazy"
+                class="order-1 col-span-full hidden aspect-square w-full rounded-2xl border border-gray-200 bg-white object-contain p-4 shadow-sm peer-checked:block dark:border-gray-800"
+              />
+              <label
+                [attr.for]="'gal-' + $index"
+                class="order-2 aspect-square cursor-pointer overflow-hidden rounded-xl border-2 border-transparent bg-white ring-1 ring-gray-200 transition peer-checked:border-primary peer-focus-visible:ring-4 peer-focus-visible:ring-green-300 hover:ring-primary dark:ring-gray-700 dark:peer-focus-visible:ring-green-800"
+              >
+                <img [src]="image" alt="" loading="lazy" class="size-full object-contain p-1" />
+              </label>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div
+        class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7 dark:border-gray-800 dark:bg-gray-900"
+      >
+        <!-- Chips -->
+        <div class="flex flex-wrap gap-2">
+          <span
+            class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700 dark:bg-green-500/15 dark:text-green-300"
+          >
+            {{ product().category.name }}
+          </span>
+          <span
+            class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700 dark:bg-purple-500/15 dark:text-purple-300"
+          >
+            {{ product().brand.name }}
+          </span>
+        </div>
+
+        <h1
+          class="mt-3 text-2xl font-extrabold tracking-tight text-secondary sm:text-3xl dark:text-white"
+        >
+          {{ product().title }}
+        </h1>
+
+        <!-- Rating -->
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span
+            class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-600 dark:bg-amber-500/10 dark:text-amber-400"
+          >
+            <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+            {{ product().ratingsAverage }}
+          </span>
+          <span class="text-gray-500 dark:text-gray-400">
+            ({{ product().ratingsQuantity }} reviews)
+          </span>
+          @if (product().sold > 0) {
+            <span class="text-gray-300 dark:text-gray-600" aria-hidden="true">•</span>
+            <span class="text-gray-500 dark:text-gray-400">{{ product().sold }} sold</span>
+          }
+        </div>
+
+        <!-- Price -->
+        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p class="text-3xl font-extrabold text-secondary dark:text-white">
+            {{ unitPrice }}
+            <span class="text-base font-semibold text-gray-500 dark:text-gray-400">EGP</span>
+          </p>
+          @if (onSale) {
+            <p class="text-lg text-gray-400 line-through">{{ product().price }} EGP</p>
+            <span class="rounded-full bg-red-500 px-3 py-1 text-xs font-bold text-white">
+              Save {{ product().price - product().priceAfterDiscount }} EGP
+            </span>
+          }
+        </div>
+
+        <!-- Stock -->
+        <div class="mt-4">
+          @if (product().quantity > 0) {
+            <span
+              class="inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700 dark:bg-green-500/10 dark:text-green-300"
+            >
+              <span class="size-2 rounded-full bg-green-500"></span>
+              In Stock
+            </span>
+          } @else {
+            <span
+              class="inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-600 dark:bg-red-500/10 dark:text-red-400"
+            >
+              <span class="size-2 rounded-full bg-red-500"></span>
+              Sold Out
+            </span>
+          }
+        </div>
+
+        <p
+          class="mt-5 border-t border-gray-100 pt-5 text-sm leading-relaxed text-gray-600 dark:border-gray-800 dark:text-gray-400"
+        >
+          {{ product().description }}
+        </p>
+
+        <!-- Quantity -->
+        <div class="mt-6">
+          <p class="mb-2 text-sm font-semibold text-secondary dark:text-gray-200">Quantity</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="inline-flex h-11 items-center overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <button
+                type="button"
+                (click)="qty.stepDown(); updateItem(product()._id, qty.valueAsNumber)"
+                [disabled]="product().quantity === 0 || qty.valueAsNumber <= 1"
+                aria-label="Decrease quantity"
+                class="h-full w-11 cursor-pointer text-gray-500 transition hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 dark:text-gray-400 dark:hover:bg-gray-800"
+              >
+                <i class="fa-solid fa-minus text-xs" aria-hidden="true"></i>
+              </button>
+              <input
+                #qty
+                (input)="qty.valueAsNumber > 0 && updateItem(product()._id, qty.valueAsNumber)"
+                (change)="qty.valueAsNumber > 0 && updateItem(product()._id, qty.valueAsNumber)"
+                type="number"
+                min="1"
+                [max]="product().quantity"
+                value="1"
+                inputmode="numeric"
+                aria-label="Quantity"
+                [disabled]="product().quantity === 0"
+                class="h-full w-14 [appearance:textfield] border-0 bg-transparent p-0 text-center font-bold text-secondary focus:ring-0 dark:text-white [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
+              <button
+                type="button"
+                (click)="qty.stepUp(); updateItem(product()._id, qty.valueAsNumber)"
+                [disabled]="product().quantity === 0 || qty.valueAsNumber >= product().quantity"
+                aria-label="Increase quantity"
+                class="h-full w-11 cursor-pointer bg-primary text-white transition hover:bg-primary-dark focus-visible:ring-2 focus-visible:ring-green-300 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <span class="text-sm text-gray-500 dark:text-gray-400">
+              {{ product().quantity }} available
+            </span>
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div
+          class="mt-5 flex items-center justify-between rounded-xl bg-green-50 px-4 py-3 dark:bg-green-500/10"
+        >
+          <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Total Price:</span>
+          <span class="text-xl font-extrabold text-primary dark:text-green-400">
+            {{ (qty.valueAsNumber || 1) * unitPrice }} EGP
+          </span>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <button
+            (click)="addProduct(product()._id)"
+            type="button"
+            [disabled]="product().quantity === 0"
+            class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-bold text-white shadow-md shadow-green-900/20 transition hover:bg-primary-dark focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-green-800"
+          >
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            Add to Cart
+          </button>
+          <button
+            (click)="addProduct(product()._id)"
+            routerLink="/cart"
+            type="button"
+            [disabled]="product().quantity === 0"
+            class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-secondary py-3.5 font-bold text-white transition hover:bg-gray-800 focus-visible:ring-4 focus-visible:ring-gray-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-800 dark:ring-1 dark:ring-white/10 dark:hover:bg-gray-700"
+          >
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            Buy Now
+          </button>
+        </div>
+
+        <div class="mt-3 flex gap-3">
+          @let inWishlist = isInWishlist(product()._id);
+
+          <button
+            (click)="toggleWishlist(product()._id)"
+            type="button"
+            [attr.aria-pressed]="inWishlist"
+            [class]="
+              inWishlist
+                ? 'flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500 bg-red-500 py-3 font-semibold text-white transition hover:bg-red-600 focus-visible:ring-4 focus-visible:ring-red-200 focus-visible:outline-none dark:border-red-500 dark:bg-red-500 dark:text-white dark:hover:bg-red-600 dark:focus-visible:ring-red-900'
+                : 'flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 py-3 font-semibold text-red-500 transition hover:bg-red-100 focus-visible:ring-4 focus-visible:ring-red-200 focus-visible:outline-none dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 dark:focus-visible:ring-red-900'
+            "
+          >
+            <i
+              [class]="inWishlist ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"
+              aria-hidden="true"
+            ></i>
+            {{ inWishlist ? 'In Wishlist' : 'Add to Wishlist' }}
+          </button>
+          <button
+            type="button"
+            aria-label="Share"
+            class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-xl border border-gray-200 text-gray-500 transition hover:bg-gray-50 hover:text-primary focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:focus-visible:ring-green-800"
+          >
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Trust badges -->
+        <ul
+          class="mt-6 grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-3 dark:border-gray-800"
+        >
+          <li class="flex items-center gap-3">
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-full bg-green-100 text-primary dark:bg-green-500/15 dark:text-green-400"
+            >
+              <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+            </span>
+            <div class="leading-tight">
+              <p class="text-sm font-semibold text-secondary dark:text-white">Free Delivery</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Orders over 500 EGP</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3">
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-full bg-green-100 text-primary dark:bg-green-500/15 dark:text-green-400"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            </span>
+            <div class="leading-tight">
+              <p class="text-sm font-semibold text-secondary dark:text-white">30 Days Return</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Money back</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3">
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-full bg-green-100 text-primary dark:bg-green-500/15 dark:text-green-400"
+            >
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            </span>
+            <div class="leading-tight">
+              <p class="text-sm font-semibold text-secondary dark:text-white">Secure Payment</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">100% Protected</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tabs: radio inputs + named peers -->
+    <div
+      class="mt-8 flex flex-wrap overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900"
+    >
+      <input
+        id="tab-details"
+        type="radio"
+        name="product-tab"
+        checked
+        class="peer/details sr-only"
+      />
+      <input id="tab-reviews" type="radio" name="product-tab" class="peer/reviews sr-only" />
+      <input id="tab-shipping" type="radio" name="product-tab" class="peer/shipping sr-only" />
+
+      <label
+        for="tab-details"
+        class="flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-4 py-4 text-xs font-semibold text-gray-500 transition peer-checked/details:border-primary peer-checked/details:text-primary peer-focus-visible/details:bg-green-50 sm:px-6 sm:text-sm dark:text-gray-400 dark:peer-focus-visible/details:bg-green-500/10"
+      >
+        <i class="fa-solid fa-box-open hidden sm:inline" aria-hidden="true"></i>
+        Product Details
+      </label>
+      <label
+        for="tab-reviews"
+        class="flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-4 py-4 text-xs font-semibold text-gray-500 transition peer-checked/reviews:border-primary peer-checked/reviews:text-primary peer-focus-visible/reviews:bg-green-50 sm:px-6 sm:text-sm dark:text-gray-400 dark:peer-focus-visible/reviews:bg-green-500/10"
+      >
+        <i class="fa-solid fa-star hidden sm:inline" aria-hidden="true"></i>
+        Reviews ({{ allReview().length || product().ratingsQuantity }})
+      </label>
+      <label
+        for="tab-shipping"
+        class="flex cursor-pointer items-center gap-2 border-b-2 border-transparent px-4 py-4 text-xs font-semibold text-gray-500 transition peer-checked/shipping:border-primary peer-checked/shipping:text-primary peer-focus-visible/shipping:bg-green-50 sm:px-6 sm:text-sm dark:text-gray-400 dark:peer-focus-visible/shipping:bg-green-500/10"
+      >
+        <i class="fa-solid fa-truck-fast hidden sm:inline" aria-hidden="true"></i>
+        Shipping &amp; Returns
+      </label>
+
+      <!-- Panel: Product details -->
+      <div
+        class="hidden w-full basis-full border-t border-gray-100 p-5 peer-checked/details:block sm:p-6 dark:border-gray-800"
+      >
+        <h2 class="font-bold text-secondary dark:text-white">About this Product</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          {{ product().description }}
+        </p>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <section
+            class="rounded-xl bg-gray-50 p-4 dark:bg-gray-950/40"
+            aria-label="Product information"
+          >
+            <h3 class="text-sm font-bold text-primary dark:text-green-400">Product Information</h3>
+            <dl class="mt-3 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-gray-500 dark:text-gray-400">Category</dt>
+                <dd class="font-semibold text-secondary dark:text-white">
+                  {{ product().category.name }}
+                </dd>
+              </div>
+              @if (product().subcategory.length > 0) {
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-gray-500 dark:text-gray-400">Subcategory</dt>
+                  <dd class="font-semibold text-secondary dark:text-white">
+                    {{ product().subcategory[0].name }}
+                  </dd>
+                </div>
+              }
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-gray-500 dark:text-gray-400">Brand</dt>
+                <dd class="font-semibold text-secondary dark:text-white">
+                  {{ product().brand.name }}
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-gray-500 dark:text-gray-400">Items Sold</dt>
+                <dd class="font-semibold text-secondary dark:text-white">
+                  {{ product().sold }} sold
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="rounded-xl bg-gray-50 p-4 dark:bg-gray-950/40" aria-label="Key features">
+            <h3 class="text-sm font-bold text-primary dark:text-green-400">Key Features</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-gray-600 dark:text-gray-300">
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-primary" aria-hidden="true"></i>
+                Premium Quality Product
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-primary" aria-hidden="true"></i>
+                100% Authentic Guarantee
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-primary" aria-hidden="true"></i>
+                Fast &amp; Secure Packaging
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-primary" aria-hidden="true"></i>
+                Quality Tested
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- Panel: Reviews -->
+      <div
+        class="hidden w-full basis-full border-t border-gray-100 p-5 peer-checked/reviews:block sm:p-6 dark:border-gray-800"
+      >
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+          <!-- Rating Summary -->
+          <div class="shrink-0 rounded-2xl bg-gray-50 p-5 text-center lg:w-60 dark:bg-gray-950/40">
+            <p class="text-5xl font-extrabold text-secondary dark:text-white">
+              {{ product().ratingsAverage }}
+            </p>
+            <p class="mt-2 text-amber-400" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </p>
+            <p class="mt-1.5 text-sm text-gray-500 dark:text-gray-400">
+              Based on {{ allReview().length || product().ratingsQuantity }} reviews
+            </p>
+
+            <button
+              type="button"
+              (click)="toggleReviewForm()"
+              class="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none dark:focus-visible:ring-green-800"
+            >
+              <i class="fa-solid fa-pen-to-square text-xs" aria-hidden="true"></i>
+              {{ showReviewForm() ? 'Close Form' : 'Write a Review' }}
+            </button>
+          </div>
+
+          <!-- Reviews List + Write Review Form -->
+          <div class="w-full flex-1 space-y-5">
+            @if (showReviewForm()) {
+              <form
+                [formGroup]="reviewForm"
+                (ngSubmit)="submitReview()"
+                class="rounded-2xl border border-green-200/80 bg-green-50/50 p-4 sm:p-5 dark:border-green-500/25 dark:bg-green-500/5"
+              >
+                <h3 class="text-sm font-bold text-secondary dark:text-white">Write Your Review</h3>
+
+                <div class="mt-3 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
+                  <label
+                    for="reviewRating"
+                    class="text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+                  >
+                    Rating:
+                  </label>
+                  <select
+                    id="reviewRating"
+                    formControlName="rating"
+                    class="h-10 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm font-semibold text-secondary focus:border-primary focus:ring-2 focus:ring-green-300 focus:outline-none sm:w-44 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+                  >
+                    <option [value]="5">5 Stars - Excellent</option>
+                    <option [value]="4">4 Stars - Very Good</option>
+                    <option [value]="3">3 Stars - Good</option>
+                    <option [value]="2">2 Stars - Fair</option>
+                    <option [value]="1">1 Star - Poor</option>
+                  </select>
+                </div>
+
+                <div class="mt-3">
+                  <label
+                    for="reviewText"
+                    class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+                  >
+                    Your Review
+                  </label>
+                  <input
+                    id="reviewText"
+                    type="text"
+                    formControlName="review"
+                    placeholder="Share your experience with this product..."
+                    class="h-11 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-primary focus:ring-4 focus:ring-green-300/40 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+                  />
+                  @if (
+                    reviewForm.controls.review.invalid &&
+                    (reviewForm.controls.review.dirty || reviewForm.controls.review.touched)
+                  ) {
+                    <p class="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+                      Please write at least 3 characters for your review.
+                    </p>
+                  }
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-end gap-2.5">
+                  <button
+                    type="button"
+                    (click)="toggleReviewForm()"
+                    class="cursor-pointer rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 sm:text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    class="cursor-pointer rounded-xl bg-primary px-5 py-2 text-xs font-semibold text-white transition hover:bg-primary-dark focus-visible:ring-4 focus-visible:ring-green-300 focus-visible:outline-none sm:text-sm"
+                  >
+                    Submit Review
+                  </button>
+                </div>
+              </form>
+            }
+
+            @if (allReview().length > 0) {
+              <ul class="space-y-3.5">
+                @for (item of allReview(); track item._id) {
+                  <li
+                    class="rounded-2xl border border-gray-100 bg-gray-50/70 p-4 dark:border-gray-800 dark:bg-gray-950/40"
+                  >
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <span
+                          class="grid size-9 shrink-0 place-items-center rounded-full bg-green-100 text-xs font-bold text-primary dark:bg-green-500/15 dark:text-green-400"
+                        >
+                          {{ (item.user?.name || 'U').charAt(0).toUpperCase() }}
+                        </span>
+                        <div>
+                          <p class="text-sm font-bold text-secondary dark:text-white">
+                            {{ item.user?.name || 'Customer' }}
+                          </p>
+                          <p class="text-xs text-gray-400 dark:text-gray-500">
+                            {{ item.createdAt | date: 'mediumDate' }}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2">
+                        <div
+                          class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600 dark:bg-amber-500/10 dark:text-amber-400"
+                        >
+                          <i class="fa-solid fa-star text-[11px]" aria-hidden="true"></i>
+                          <span>{{ item.rating }} / 5</span>
+                        </div>
+
+                        @if (isOwner(item)) {
+                          <button
+                            type="button"
+                            (click)="startEditReview(item)"
+                            aria-label="Edit review"
+                            class="grid size-8 cursor-pointer place-items-center rounded-lg border border-gray-200 bg-white text-xs text-gray-600 transition hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-green-500 dark:hover:text-green-400"
+                          >
+                            <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                          </button>
+                          <button
+                            type="button"
+                            (click)="deleteReview(item._id)"
+                            aria-label="Delete review"
+                            class="grid size-8 cursor-pointer place-items-center rounded-lg border border-red-200 bg-red-50 text-xs text-red-500 transition hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20"
+                          >
+                            <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                          </button>
+                        }
+                      </div>
+                    </div>
+
+                    @if (editingReviewId() === item._id) {
+                      <form
+                        [formGroup]="editReviewForm"
+                        (ngSubmit)="saveEditReview(item._id)"
+                        class="mt-3 space-y-3 border-t border-gray-200/70 pt-3 dark:border-gray-800"
+                      >
+                        <div class="flex flex-wrap items-center gap-3">
+                          <label
+                            [for]="'editRating-' + item._id"
+                            class="text-xs font-semibold text-gray-700 dark:text-gray-300"
+                          >
+                            Rating:
+                          </label>
+                          <select
+                            [id]="'editRating-' + item._id"
+                            formControlName="rating"
+                            class="h-9 rounded-xl border border-gray-200 bg-white px-3 text-xs font-semibold text-secondary focus:border-primary focus:ring-2 focus:ring-green-300 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+                          >
+                            <option [value]="5">5 Stars - Excellent</option>
+                            <option [value]="4">4 Stars - Very Good</option>
+                            <option [value]="3">3 Stars - Good</option>
+                            <option [value]="2">2 Stars - Fair</option>
+                            <option [value]="1">1 Star - Poor</option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <input
+                            type="text"
+                            formControlName="review"
+                            placeholder="Update your review..."
+                            class="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-primary focus:ring-4 focus:ring-green-300/40 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+                          />
+                          @if (
+                            editReviewForm.controls.review.invalid &&
+                            (editReviewForm.controls.review.dirty ||
+                              editReviewForm.controls.review.touched)
+                          ) {
+                            <p class="mt-1 text-xs font-medium text-red-600 dark:text-red-400">
+                              Review must be at least 3 characters.
+                            </p>
+                          }
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            (click)="cancelEditReview()"
+                            class="cursor-pointer rounded-xl border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            class="cursor-pointer rounded-xl bg-primary px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-primary-dark"
+                          >
+                            Save
+                          </button>
+                        </div>
+                      </form>
+                    } @else {
+                      <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                        {{ item.review }}
+                      </p>
+                    }
+                  </li>
+                }
+              </ul>
+            } @else if (!showReviewForm()) {
+              <div
+                class="rounded-xl border border-dashed border-gray-200 px-4 py-8 text-center dark:border-gray-700"
+              >
+                <i
+                  class="fa-regular fa-star text-3xl text-gray-300 dark:text-gray-600"
+                  aria-hidden="true"
+                ></i>
+                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                  No reviews yet. Be the first to review this product!
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Shipping & returns -->
+      <div
+        class="hidden w-full basis-full border-t border-gray-100 p-5 peer-checked/shipping:block sm:p-6 dark:border-gray-800"
+      >
+        <div class="grid gap-4 md:grid-cols-2">
+          <section
+            class="rounded-xl border border-green-100 bg-green-50 p-5 dark:border-green-500/20 dark:bg-green-500/10"
+          >
+            <h3 class="flex items-center gap-3 font-bold text-secondary dark:text-white">
+              <span
+                class="grid size-9 place-items-center rounded-full bg-primary text-sm text-white"
+              >
+                <i class="fa-solid fa-truck" aria-hidden="true"></i>
+              </span>
+              Shipping Information
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-sm text-gray-600 dark:text-gray-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Free shipping on orders over 500 EGP
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Standard delivery: 3-5 business days
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Express delivery available (1-2 business days)
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Track your order in real-time
+              </li>
+            </ul>
+          </section>
+
+          <section
+            class="rounded-xl border border-green-100 bg-green-50 p-5 dark:border-green-500/20 dark:bg-green-500/10"
+          >
+            <h3 class="flex items-center gap-3 font-bold text-secondary dark:text-white">
+              <span
+                class="grid size-9 place-items-center rounded-full bg-primary text-sm text-white"
+              >
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              </span>
+              Returns &amp; Refunds
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-sm text-gray-600 dark:text-gray-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                30-day hassle-free returns
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Full refund or exchange available
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Free return shipping on defective items
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check mt-1 text-primary" aria-hidden="true"></i>
+                Easy online return process
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="mt-4 flex items-start gap-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-950/40">
+          <span
+            class="grid size-9 shrink-0 place-items-center rounded-full bg-gray-200 text-sm text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+          >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          </span>
+          <div class="text-sm">
+            <p class="font-bold text-secondary dark:text-white">Buyer Protection Guarantee</p>
+            <p class="mt-0.5 text-gray-500 dark:text-gray-400">
+              Get a full refund if your order doesn't arrive or isn't as described. We ensure your
+              shopping experience is safe and secure.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

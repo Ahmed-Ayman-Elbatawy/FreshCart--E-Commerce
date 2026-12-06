@@ -1,0 +1,364 @@
+<section class="min-h-screen bg-gray-50 font-sans transition-colors duration-300 dark:bg-gray-950">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:flex-row lg:items-start lg:gap-16 lg:px-8 lg:py-16"
+  >
+    <!-- Left Side: Brand Identity & Benefits -->
+    <div class="w-full space-y-8 lg:w-1/2 lg:pt-2">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300"
+      >
+        <i class="fa-solid fa-leaf text-xs" aria-hidden="true"></i>
+        <span>FreshCart Member Benefits</span>
+      </div>
+
+      <div>
+        <h1
+          class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white"
+        >
+          Welcome to <span class="text-[#16a34a] dark:text-emerald-400">FreshCart</span>
+        </h1>
+        <p
+          class="mt-3 max-w-lg text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400"
+        >
+          Create your account in seconds to save your delivery addresses, track orders, and enjoy
+          fresh groceries delivered right to your door.
+        </p>
+      </div>
+
+      <ul class="space-y-5">
+        <li
+          class="flex items-start gap-4 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-2xs transition dark:border-gray-800 dark:bg-gray-900"
+        >
+          <div
+            class="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-[#16a34a] dark:bg-emerald-500/15 dark:text-emerald-400"
+          >
+            <i class="fa-solid fa-star text-base" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+              Premium Quality
+            </h3>
+            <p class="mt-0.5 text-xs leading-relaxed text-gray-500 sm:text-sm dark:text-gray-400">
+              Hand-picked products sourced from trusted suppliers and verified brands.
+            </p>
+          </div>
+        </li>
+
+        <li
+          class="flex items-start gap-4 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-2xs transition dark:border-gray-800 dark:bg-gray-900"
+        >
+          <div
+            class="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-[#16a34a] dark:bg-emerald-500/15 dark:text-emerald-400"
+          >
+            <i class="fa-solid fa-truck-fast text-base" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+              Fast Delivery
+            </h3>
+            <p class="mt-0.5 text-xs leading-relaxed text-gray-500 sm:text-sm dark:text-gray-400">
+              Prompt delivery to your doorstep with real-time order updates.
+            </p>
+          </div>
+        </li>
+
+        <li
+          class="flex items-start gap-4 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-2xs transition dark:border-gray-800 dark:bg-gray-900"
+        >
+          <div
+            class="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-[#16a34a] dark:bg-emerald-500/15 dark:text-emerald-400"
+          >
+            <i class="fa-solid fa-shield-halved text-base" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+              Secure Shopping
+            </h3>
+            <p class="mt-0.5 text-xs leading-relaxed text-gray-500 sm:text-sm dark:text-gray-400">
+              Protected account access and safe checkout options every time.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Side: Register Form Card -->
+    <div
+      class="mx-auto w-full max-w-lg rounded-3xl border border-gray-200/90 bg-white p-6 shadow-xl shadow-black/5 sm:p-8 lg:mx-0 lg:w-1/2 lg:p-10 dark:border-gray-800 dark:bg-gray-900 dark:shadow-none"
+    >
+      <div class="mb-7 text-center">
+        <div
+          class="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-[#16a34a] dark:bg-emerald-500/15 dark:text-emerald-400"
+        >
+          <i class="fa-solid fa-user-plus text-lg" aria-hidden="true"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Create Your Account
+        </h2>
+        <p class="mt-1.5 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
+          Start your fresh journey with us today
+        </p>
+      </div>
+
+      <form (submit)="submitForm()" [formGroup]="registerForm" novalidate class="space-y-4">
+        <!-- Name -->
+        @let nameCtrl = registerForm.controls.name;
+        <div>
+          <label
+            for="fullName"
+            class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+          >
+            Name<span class="text-red-500">*</span>
+          </label>
+          <input
+            formControlName="name"
+            id="fullName"
+            type="text"
+            autocomplete="name"
+            placeholder="Ali"
+            class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+            [class]="
+              nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+            "
+          />
+          @if (nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (nameCtrl.hasError('required')) {
+                  <li>Full Name is required.</li>
+                }
+                @if (nameCtrl.hasError('minlength')) {
+                  <li>Name must be at least 3 characters.</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Email -->
+        @let emailCtrl = registerForm.controls.email;
+        <div>
+          <label
+            for="email"
+            class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+          >
+            Email<span class="text-red-500">*</span>
+          </label>
+          <input
+            formControlName="email"
+            id="email"
+            type="email"
+            autocomplete="email"
+            placeholder="ali@example.com"
+            class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+            [class]="
+              emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+            "
+          />
+          @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (emailCtrl.hasError('required')) {
+                  <li>Email is required.</li>
+                }
+                @if (emailCtrl.hasError('pattern')) {
+                  <li>Please enter a valid email address.</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Password -->
+        @let passwordCtrl = registerForm.controls.password;
+        <div>
+          <label
+            for="password"
+            class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+          >
+            Password<span class="text-red-500">*</span>
+          </label>
+          <input
+            formControlName="password"
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Create a strong password"
+            class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+            [class]="
+              passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+            "
+          />
+          @if (passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (passwordCtrl.hasError('required')) {
+                  <li>Password is required.</li>
+                }
+                @if (passwordCtrl.hasError('pattern')) {
+                  <li>
+                    Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1
+                    special.
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Confirm Password -->
+        @let rePasswordCtrl = registerForm.controls.rePassword;
+        <div>
+          <label
+            for="confirmPassword"
+            class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+          >
+            Confirm Password<span class="text-red-500">*</span>
+          </label>
+          <input
+            formControlName="rePassword"
+            id="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Confirm your password"
+            class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+            [class]="
+              (rePasswordCtrl.invalid || registerForm.hasError('mismatch')) &&
+              (rePasswordCtrl.dirty || rePasswordCtrl.touched)
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+            "
+          />
+          @if (
+            (rePasswordCtrl.invalid || registerForm.hasError('mismatch')) &&
+            (rePasswordCtrl.dirty || rePasswordCtrl.touched)
+          ) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (rePasswordCtrl.hasError('required')) {
+                  <li>Please confirm your password.</li>
+                }
+                @if (registerForm.hasError('mismatch')) {
+                  <li>Passwords do not match.</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Phone Number -->
+        @let phoneCtrl = registerForm.controls.phone;
+        <div>
+          <label
+            for="phone"
+            class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+          >
+            Phone Number<span class="text-red-500">*</span>
+          </label>
+          <input
+            formControlName="phone"
+            id="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="01xxxxxxxxx"
+            class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+            [class]="
+              phoneCtrl.invalid && (phoneCtrl.dirty || phoneCtrl.touched)
+                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+            "
+          />
+          @if (phoneCtrl.invalid && (phoneCtrl.dirty || phoneCtrl.touched)) {
+            <div
+              class="mt-2 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+              role="alert"
+            >
+              <i
+                class="fa-solid fa-circle-exclamation mt-0.5 shrink-0 text-sm text-red-500 dark:text-red-400"
+                aria-hidden="true"
+              ></i>
+              <ul class="space-y-0.5">
+                @if (phoneCtrl.hasError('required')) {
+                  <li>Phone is required.</li>
+                }
+                @if (phoneCtrl.hasError('pattern')) {
+                  <li>Please enter a valid phone Number.</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-5 text-sm font-semibold text-white shadow-xs transition duration-200 hover:bg-[#15803d] focus-visible:ring-4 focus-visible:ring-emerald-300 focus-visible:outline-none dark:focus-visible:ring-emerald-800"
+          >
+            <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i>
+            <span>Create My Account</span>
+          </button>
+        </div>
+      </form>
+
+      @if (msgText()) {
+        <div
+          class="mt-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+          role="alert"
+        >
+          <i
+            class="fa-solid fa-triangle-exclamation shrink-0 text-base text-red-500 dark:text-red-400"
+            aria-hidden="true"
+          ></i>
+          <p class="flex-1" id="errorMessage">
+            {{ msgText() }}
+          </p>
+        </div>
+      }
+
+      <p class="mt-7 text-center text-xs text-gray-600 sm:text-sm dark:text-gray-400">
+        Already have an account?
+        <a
+          routerLink="/login"
+          class="font-semibold text-[#16a34a] hover:underline dark:text-emerald-400"
+        >
+          Sign In
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

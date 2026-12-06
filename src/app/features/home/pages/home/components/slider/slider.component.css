@@ -1,0 +1,85 @@
+.item {
+  background-image:
+    linear-gradient(to right, #00c758e6, #05df7280), url(/home-slider-1.d79601a8.png);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-swiper {
+  --swiper-wrapper-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --swiper-navigation-size: 44px;
+  --swiper-navigation-color: var(--color-primary, #16a34a);
+  --swiper-navigation-sides-offset: 18px;
+  --swiper-pagination-bottom: 18px;
+  --swiper-pagination-color: #fff;
+  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-horizontal-gap: 5px;
+  --swiper-pagination-bullet-inactive-color: #fff;
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+}
+
+/* Arrows */
+.hero-swiper::part(button-prev),
+.hero-swiper::part(button-next) {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 13px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.16);
+  transition:
+    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-swiper::part(button-prev):hover,
+.hero-swiper::part(button-next):hover {
+  background: #fff;
+  transform: scale(1.07);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.22);
+}
+
+.hero-swiper::part(button-prev):active,
+.hero-swiper::part(button-next):active {
+  transform: scale(0.96);
+}
+
+.hero-swiper::part(bullet) {
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    border-radius 0.35s ease;
+}
+
+.hero-swiper::part(bullet-active) {
+  width: 28px;
+  border-radius: 9999px;
+  opacity: 1;
+}
+
+.dark .hero-swiper {
+  --swiper-navigation-color: #fff;
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
+}
+
+.dark .hero-swiper::part(button-prev),
+.dark .hero-swiper::part(button-next) {
+  background: rgb(17 24 39 / 0.82);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: none;
+}
+
+.dark .hero-swiper::part(button-prev):hover,
+.dark .hero-swiper::part(button-next):hover {
+  background: rgb(17 24 39 / 0.96);
+}
+
+@media (max-width: 767px) {
+  .hero-swiper::part(button-prev),
+  .hero-swiper::part(button-next) {
+    display: none;
+  }
+}

@@ -1,0 +1,147 @@
+<section
+  class="relative flex min-h-[calc(100vh-5rem)] items-center justify-center overflow-hidden bg-gray-50 px-4 py-12 font-sans transition-colors duration-300 sm:px-6 lg:px-8 dark:bg-gray-950"
+>
+  <!-- Decorative subtle background blobs -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-emerald-200/40 blur-3xl dark:bg-emerald-500/10"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-24 -bottom-24 size-80 rounded-full bg-green-200/40 blur-3xl dark:bg-emerald-500/10"
+  ></div>
+
+  <div
+    class="relative z-10 mx-auto w-full max-w-2xl rounded-3xl border border-gray-200/90 bg-white p-7 text-center shadow-xl shadow-black/5 sm:p-10 md:p-12 dark:border-gray-800 dark:bg-gray-900 dark:shadow-none"
+  >
+    <!-- Top Badge -->
+    <div
+      class="mx-auto inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300"
+    >
+      <i class="fa-solid fa-compass text-xs" aria-hidden="true"></i>
+      <span>Error 404 • Page Not Found</span>
+    </div>
+
+    <!-- Custom FreshCart 404 Illustration -->
+    <div class="my-6 flex items-center justify-center gap-2 sm:gap-4" aria-hidden="true">
+      <span
+        class="text-7xl font-black tracking-tighter text-slate-900 select-none sm:text-8xl md:text-9xl dark:text-white"
+      >
+        4
+      </span>
+
+      <!-- Fresh Basket / Leaf SVG as the "0" -->
+      <div
+        class="relative flex size-24 shrink-0 items-center justify-center rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-green-100/80 shadow-inner sm:size-28 md:size-32 dark:border-emerald-500/25 dark:from-emerald-500/15 dark:to-green-500/10"
+      >
+        <svg class="size-14 sm:size-16 md:size-20" viewBox="0 0 64 64" fill="none">
+          <!-- Leaf -->
+          <path d="M32 24C30.8 14.5 36.5 8 47 8C48.1 17.8 42.3 24.5 32 24Z" fill="#16a34a" />
+          <path
+            d="M32 24C35 18.8 38.4 15.6 43 13.2"
+            stroke="#bbf7d0"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <!-- Basket Body -->
+          <path
+            d="M14 27H50L46.4 46.2C45.8 49.5 42.9 52 39.5 52H24.5C21.1 52 18.2 49.5 17.6 46.2L14 27Z"
+            fill="#22c55e"
+          />
+          <!-- Basket Rim -->
+          <rect x="11" y="24" width="42" height="5" rx="2.5" fill="#15803d" />
+          <!-- Question / Search Accent -->
+          <circle cx="32" cy="39" r="6.5" fill="#ffffff" fill-opacity="0.92" />
+          <path
+            d="M30.5 37.3C30.5 36.4 31.2 35.8 32.1 35.8C32.9 35.8 33.6 36.4 33.6 37.2C33.6 37.9 33.1 38.3 32.4 38.7C32.1 38.9 32 39.2 32 39.6"
+            stroke="#15803d"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="32" cy="41.8" r="1" fill="#15803d" />
+        </svg>
+
+        <span
+          class="absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full bg-amber-400 text-xs font-bold text-slate-900 shadow-sm"
+        >
+          ?
+        </span>
+      </div>
+
+      <span
+        class="text-7xl font-black tracking-tighter text-slate-900 select-none sm:text-8xl md:text-9xl dark:text-white"
+      >
+        4
+      </span>
+    </div>
+
+    <!-- Heading & Description -->
+    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+      Oops! This aisle seems to be empty
+    </h1>
+    <p
+      class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-400"
+    >
+      The page you’re looking for might have been moved, renamed, or is temporarily unavailable.
+      Let’s get you back to fresh picks!
+    </p>
+
+    <!-- Primary Actions -->
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        routerLink="/home"
+        class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-6 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#15803d] focus-visible:ring-4 focus-visible:ring-emerald-300 focus-visible:outline-none sm:w-auto dark:focus-visible:ring-emerald-800"
+      >
+        <i class="fa-solid fa-house text-xs" aria-hidden="true"></i>
+        <span>Back to Home</span>
+      </a>
+
+      <a
+        routerLink="/shop"
+        class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-6 text-sm font-semibold text-slate-800 transition duration-200 hover:border-emerald-300 hover:bg-emerald-50/60 hover:text-[#16a34a] focus-visible:ring-4 focus-visible:ring-emerald-200 focus-visible:outline-none sm:w-auto dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:border-emerald-500/40 dark:hover:bg-gray-800/80 dark:hover:text-emerald-400"
+      >
+        <i class="fa-solid fa-bag-shopping text-xs" aria-hidden="true"></i>
+        <span>Browse Shop</span>
+      </a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="mt-9 border-t border-gray-100 pt-6 dark:border-gray-800">
+      <p
+        class="mb-3 text-xs font-semibold tracking-wider text-gray-400 uppercase dark:text-gray-500"
+      >
+        Popular Destinations
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a
+          routerLink="/categories"
+          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-gray-50 px-3.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#16a34a] dark:border-gray-800 dark:bg-gray-800/70 dark:text-gray-300 dark:hover:border-emerald-500/30 dark:hover:text-emerald-400"
+        >
+          <i class="fa-solid fa-layer-group text-[11px]" aria-hidden="true"></i>
+          <span>Categories</span>
+        </a>
+        <a
+          routerLink="/brands"
+          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-gray-50 px-3.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#16a34a] dark:border-gray-800 dark:bg-gray-800/70 dark:text-gray-300 dark:hover:border-emerald-500/30 dark:hover:text-emerald-400"
+        >
+          <i class="fa-solid fa-tags text-[11px]" aria-hidden="true"></i>
+          <span>Brands</span>
+        </a>
+        <a
+          routerLink="/wishlist"
+          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-gray-50 px-3.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#16a34a] dark:border-gray-800 dark:bg-gray-800/70 dark:text-gray-300 dark:hover:border-emerald-500/30 dark:hover:text-emerald-400"
+        >
+          <i class="fa-regular fa-heart text-[11px]" aria-hidden="true"></i>
+          <span>Wishlist</span>
+        </a>
+        <a
+          routerLink="/cart"
+          class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-gray-50 px-3.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#16a34a] dark:border-gray-800 dark:bg-gray-800/70 dark:text-gray-300 dark:hover:border-emerald-500/30 dark:hover:text-emerald-400"
+        >
+          <i class="fa-solid fa-cart-shopping text-[11px]" aria-hidden="true"></i>
+          <span>Cart</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

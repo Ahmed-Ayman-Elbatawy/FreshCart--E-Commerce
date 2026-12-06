@@ -1,0 +1,432 @@
+<section class="min-h-screen bg-gray-50 font-sans transition-colors duration-300 dark:bg-gray-950">
+  <!-- Top Green Header Banner -->
+  <div
+    class="bg-linear-to-r from-[#16a34a] via-[#15803d] to-[#166534] text-white dark:from-[#14532d] dark:via-[#064e3b] dark:to-[#022c22]"
+  >
+    <div class="container px-4 py-6 sm:py-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="text-xs text-green-100/90 sm:text-sm">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li>
+            <a routerLink="/home" class="transition-colors hover:text-white">Home</a>
+          </li>
+          <li aria-hidden="true" class="text-green-200/80">/</li>
+          <li aria-current="page" class="font-semibold text-white">My Account</li>
+        </ol>
+      </nav>
+
+      <!-- Title & Icon -->
+      <div class="mt-4 flex items-center gap-4">
+        <div
+          class="flex size-12 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/15 shadow-xs backdrop-blur-xs sm:size-14"
+        >
+          <i class="fa-solid fa-user text-xl text-white sm:text-2xl" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-3xl">
+            My Account
+          </h1>
+          <p class="mt-0.5 text-xs text-green-50/90 sm:text-sm">
+            Manage your addresses and account settings
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container px-4 py-6 sm:py-8 lg:py-10">
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <!-- Sidebar (3 cols on lg) -->
+      <aside class="lg:col-span-3">
+        <div
+          class="overflow-hidden rounded-2xl border border-gray-200/90 bg-white p-3 shadow-2xs dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="px-3 py-2 text-xs font-bold tracking-wide text-gray-800 dark:text-gray-200">
+            My Account
+          </p>
+
+          <nav aria-label="Account sections" class="mt-1 flex gap-2 lg:flex-col lg:gap-1.5">
+            <button
+              type="button"
+              aria-current="page"
+              class="flex flex-1 cursor-pointer items-center justify-between rounded-xl bg-emerald-50/90 px-3.5 py-2.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200/70 transition lg:flex-initial dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25"
+            >
+              <span class="flex items-center gap-2.5">
+                <span
+                  class="flex size-6 items-center justify-center rounded-lg bg-[#16a34a] text-white dark:bg-emerald-500"
+                >
+                  <i class="fa-solid fa-location-dot text-[11px]" aria-hidden="true"></i>
+                </span>
+                <span>My Addresses</span>
+              </span>
+              <i
+                class="fa-solid fa-chevron-right text-[11px] text-emerald-600 rtl:rotate-180 dark:text-emerald-400"
+                aria-hidden="true"
+              ></i>
+            </button>
+
+            <a
+              routerLink="/my-account"
+              class="flex flex-1 items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 hover:text-gray-900 lg:flex-initial dark:text-gray-400 dark:hover:bg-gray-800/70 dark:hover:text-white"
+            >
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-gear text-xs text-gray-400" aria-hidden="true"></i>
+                <span>Settings</span>
+              </span>
+              <i
+                class="fa-solid fa-chevron-right text-[11px] text-gray-400 rtl:rotate-180"
+                aria-hidden="true"
+              ></i>
+            </a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Right Content Area (9 cols on lg) -->
+      <div class="lg:col-span-9">
+        <!-- Section Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold tracking-tight text-gray-900 sm:text-xl dark:text-white">
+              My Addresses
+            </h2>
+            <p class="mt-0.5 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
+              Manage your saved delivery addresses
+            </p>
+          </div>
+
+          <button
+            type="button"
+            (click)="openAddModal()"
+            class="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803d] focus-visible:ring-4 focus-visible:ring-emerald-300 focus-visible:outline-none dark:focus-visible:ring-emerald-800"
+          >
+            <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+            <span>Add Address</span>
+          </button>
+        </div>
+
+        @if (errorText() && !isModalOpen()) {
+          <div
+            role="alert"
+            class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+          >
+            {{ errorText() }}
+          </div>
+        }
+
+        <!-- Loading / List / Empty State -->
+        @if (allAddresses() === null) {
+          <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            @for (n of [1, 2]; track n) {
+              <div
+                class="h-28 animate-pulse rounded-2xl border border-gray-200/90 bg-white p-5 dark:border-gray-800 dark:bg-gray-900"
+              ></div>
+            }
+          </div>
+        } @else if (allAddresses()!.length > 0) {
+          <ul role="list" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            @for (address of allAddresses()!; track address._id) {
+              <li
+                class="flex items-start justify-between gap-4 rounded-2xl border border-gray-200/90 bg-white p-5 shadow-2xs transition hover:border-emerald-300/80 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-emerald-500/40"
+              >
+                <div class="flex min-w-0 flex-1 items-start gap-3.5">
+                  <span
+                    class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#16a34a] dark:bg-emerald-500/15 dark:text-emerald-400"
+                  >
+                    <i class="fa-solid fa-location-dot text-sm" aria-hidden="true"></i>
+                  </span>
+
+                  <div class="min-w-0 flex-1">
+                    <h3 class="truncate text-sm font-bold text-gray-900 dark:text-white">
+                      {{ address.name }}
+                    </h3>
+                    <p class="mt-0.5 line-clamp-2 text-xs text-gray-500 dark:text-gray-400">
+                      {{ address.details }}
+                    </p>
+
+                    <div
+                      class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500 dark:text-gray-400"
+                    >
+                      <span class="inline-flex items-center gap-1.5">
+                        <i
+                          class="fa-solid fa-phone text-[11px] text-gray-400"
+                          aria-hidden="true"
+                        ></i>
+                        <span dir="ltr">{{ address.phone }}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5">
+                        <i
+                          class="fa-solid fa-city text-[11px] text-gray-400"
+                          aria-hidden="true"
+                        ></i>
+                        <span>{{ address.city }}</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Edit & Delete Actions -->
+                <div class="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    (click)="openEditModal(address)"
+                    [attr.aria-label]="'Edit ' + address.name"
+                    class="grid size-8 cursor-pointer place-items-center rounded-lg bg-gray-100 text-gray-600 transition hover:bg-emerald-50 hover:text-[#16a34a] focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-400"
+                  >
+                    <i class="fa-solid fa-pen text-xs" aria-hidden="true"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    (click)="deleteAddress(address._id)"
+                    [disabled]="deletingId() === address._id"
+                    [attr.aria-label]="'Delete ' + address.name"
+                    class="grid size-8 cursor-pointer place-items-center rounded-lg bg-gray-100 text-gray-500 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-red-500/15 dark:hover:text-red-400"
+                  >
+                    <i class="fa-regular fa-trash-can text-xs" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <!-- Empty State (No Addresses Yet) -->
+          <div
+            class="mt-6 flex flex-col items-center justify-center rounded-2xl border border-gray-200/90 bg-white px-4 py-16 text-center shadow-2xs sm:px-6 sm:py-20 dark:border-gray-800 dark:bg-gray-900"
+          >
+            <div
+              class="mb-4 flex size-14 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500"
+            >
+              <i class="fa-solid fa-location-dot text-xl" aria-hidden="true"></i>
+            </div>
+
+            <h3 class="text-base font-bold text-gray-900 sm:text-lg dark:text-white">
+              No Addresses Yet
+            </h3>
+            <p
+              class="mt-1 max-w-sm text-xs leading-relaxed text-gray-500 sm:text-sm dark:text-gray-400"
+            >
+              Add your first delivery address to make checkout faster and easier.
+            </p>
+
+            <button
+              type="button"
+              (click)="openAddModal()"
+              class="mt-6 inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803d] focus-visible:ring-4 focus-visible:ring-emerald-300 focus-visible:outline-none dark:focus-visible:ring-emerald-800"
+            >
+              <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+              <span>Add Your First Address</span>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Address Modal -->
+  @if (isModalOpen()) {
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="address-modal-title"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/60 p-4 backdrop-blur-2xs"
+    >
+      <div
+        class="w-full max-w-lg rounded-3xl border border-gray-200/90 bg-white p-6 shadow-2xl sm:p-7 dark:border-gray-800 dark:bg-gray-900"
+      >
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between gap-4">
+          <h3
+            id="address-modal-title"
+            class="text-lg font-bold tracking-tight text-gray-900 sm:text-xl dark:text-white"
+          >
+            {{ editingAddress() ? 'Edit Address' : 'Add New Address' }}
+          </h3>
+
+          <button
+            type="button"
+            (click)="closeModal()"
+            aria-label="Close modal"
+            class="grid size-9 cursor-pointer place-items-center rounded-xl bg-gray-100 text-gray-500 transition hover:bg-gray-200 hover:text-gray-700 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
+          >
+            <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        @if (errorText()) {
+          <div
+            role="alert"
+            class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+          >
+            {{ errorText() }}
+          </div>
+        }
+
+        <!-- Modal Form -->
+        <form
+          [formGroup]="addressForm"
+          (ngSubmit)="submitAddress()"
+          novalidate
+          class="mt-5 space-y-4"
+        >
+          <!-- Address Name -->
+          @let nameCtrl = addressForm.controls.name;
+          <div>
+            <label
+              for="address-name"
+              class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+            >
+              Address Name
+            </label>
+            <input
+              id="address-name"
+              type="text"
+              formControlName="name"
+              placeholder="e.g. Home, Office"
+              class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+              [class]="
+                nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)
+                  ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                  : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+              "
+            />
+            @if (nameCtrl.invalid && (nameCtrl.dirty || nameCtrl.touched)) {
+              <div class="mt-1.5 space-y-0.5 text-xs font-medium text-red-600 dark:text-red-400">
+                @if (nameCtrl.hasError('required')) {
+                  <p>Address name is required.</p>
+                }
+                @if (nameCtrl.hasError('minlength')) {
+                  <p>Address name must be at least 2 characters.</p>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Full Address (details) -->
+          @let detailsCtrl = addressForm.controls.details;
+          <div>
+            <label
+              for="address-details"
+              class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+            >
+              Full Address
+            </label>
+            <textarea
+              id="address-details"
+              rows="3"
+              formControlName="details"
+              placeholder="Street, building, apartment..."
+              class="w-full resize-none rounded-xl border bg-white p-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+              [class]="
+                detailsCtrl.invalid && (detailsCtrl.dirty || detailsCtrl.touched)
+                  ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                  : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+              "
+            ></textarea>
+            @if (detailsCtrl.invalid && (detailsCtrl.dirty || detailsCtrl.touched)) {
+              <div class="mt-1.5 space-y-0.5 text-xs font-medium text-red-600 dark:text-red-400">
+                @if (detailsCtrl.hasError('required')) {
+                  <p>Full address is required.</p>
+                }
+                @if (detailsCtrl.hasError('minlength')) {
+                  <p>Full address must be at least 5 characters.</p>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Phone Number & City -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            @let phoneCtrl = addressForm.controls.phone;
+            <div>
+              <label
+                for="address-phone"
+                class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+              >
+                Phone Number
+              </label>
+              <input
+                id="address-phone"
+                type="tel"
+                formControlName="phone"
+                placeholder="01xxxxxxxxx"
+                class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+                [class]="
+                  phoneCtrl.invalid && (phoneCtrl.dirty || phoneCtrl.touched)
+                    ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                    : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+                "
+              />
+              @if (phoneCtrl.invalid && (phoneCtrl.dirty || phoneCtrl.touched)) {
+                <div class="mt-1.5 space-y-0.5 text-xs font-medium text-red-600 dark:text-red-400">
+                  @if (phoneCtrl.hasError('required')) {
+                    <p>Phone number is required.</p>
+                  }
+                  @if (phoneCtrl.hasError('pattern')) {
+                    <p>Enter a valid 11-digit number starting with 01.</p>
+                  }
+                </div>
+              }
+            </div>
+
+            @let cityCtrl = addressForm.controls.city;
+            <div>
+              <label
+                for="address-city"
+                class="mb-1.5 block text-xs font-semibold text-gray-700 sm:text-sm dark:text-gray-300"
+              >
+                City
+              </label>
+              <input
+                id="address-city"
+                type="text"
+                formControlName="city"
+                placeholder="Cairo"
+                class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 transition focus:ring-4 focus:outline-none dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+                [class]="
+                  cityCtrl.invalid && (cityCtrl.dirty || cityCtrl.touched)
+                    ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
+                    : 'border-gray-200 focus:border-emerald-500 focus:ring-emerald-500/15 dark:border-gray-700 dark:focus:border-emerald-400 dark:focus:ring-emerald-500/20'
+                "
+              />
+              @if (cityCtrl.invalid && (cityCtrl.dirty || cityCtrl.touched)) {
+                <div class="mt-1.5 space-y-0.5 text-xs font-medium text-red-600 dark:text-red-400">
+                  @if (cityCtrl.hasError('required')) {
+                    <p>City is required.</p>
+                  }
+                  @if (cityCtrl.hasError('minlength')) {
+                    <p>City must be at least 2 characters.</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Modal Footer Buttons -->
+          <div class="mt-6 grid grid-cols-2 gap-3 pt-2">
+            <button
+              type="button"
+              (click)="closeModal()"
+              class="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-gray-100 px-4 text-sm font-semibold text-gray-700 transition hover:bg-gray-200 focus-visible:ring-4 focus-visible:ring-gray-200 focus-visible:outline-none dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              [disabled]="isSubmitting()"
+              class="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-[#16a34a] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803d] focus-visible:ring-4 focus-visible:ring-emerald-300 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-emerald-800"
+            >
+              @if (editingAddress()) {
+                <span>{{ isSubmitting() ? 'Updating...' : 'Update Address' }}</span>
+              } @else {
+                <span>{{ isSubmitting() ? 'Adding...' : 'Add Address' }}</span>
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</section>
